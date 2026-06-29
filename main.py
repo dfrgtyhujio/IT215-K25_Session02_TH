@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
 
@@ -33,15 +33,15 @@ def get_courses():
 def get_course_detail(course_id: int):
     if course_id <= 0:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=400,
             detail="ID không được bé hơn 0"
         )
     
-    for c in courses:
-        if c["id"] == course_id:
-            return c
+    for i in courses:
+        if i["id"] == course_id:
+            return i
             
     raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
+        status_code=404,
         detail="Không tìm thấy khóa học"
     )
